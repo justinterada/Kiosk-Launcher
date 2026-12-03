@@ -30,6 +30,7 @@ class KioskPreferences(context: Context) {
         private const val KEY_LOCK_TIMEOUT = "lock_timeout"
         private const val KEY_ICON_SIZE = "icon_size"
         private const val KEY_SHOW_TOASTS = "show_toasts"
+        private const val KEY_ENABLE_WIFI = "enable_wifi"
         private const val KEY_BACKGROUND_COLOR = "background_color"
         private const val DEFAULT_PIN = "0000"
     }
@@ -57,6 +58,10 @@ class KioskPreferences(context: Context) {
     var showToasts: Boolean
         get() = prefs.getBoolean(KEY_SHOW_TOASTS, false) // Default: don't show toasts
         set(value) = prefs.edit().putBoolean(KEY_SHOW_TOASTS, value).apply()
+
+    var enableWifi: Boolean
+        get() = prefs.getBoolean(KEY_ENABLE_WIFI, false) // Default: don't show toasts
+        set(value) = prefs.edit().putBoolean(KEY_ENABLE_WIFI, value).apply()
 
     var backgroundColor: Int
         get() = prefs.getInt(KEY_BACKGROUND_COLOR, 0xFF303030.toInt()) // Default: dark gray

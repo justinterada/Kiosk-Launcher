@@ -303,7 +303,9 @@ class MainActivity : AppCompatActivity() {
         if (kioskPrefs.isLocked) {
             // Locked mode: show only allowed apps
             loadAllowedApps()
-            disableWifi()
+            if (!kioskPrefs.enableWifi) {
+                disableWifi()
+            }
         } else {
             // Unlocked mode: show all apps, enable normal Android
             loadAllApps()

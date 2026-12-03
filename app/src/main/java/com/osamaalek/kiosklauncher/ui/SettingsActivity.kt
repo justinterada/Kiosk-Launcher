@@ -25,6 +25,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var iconSizeText: TextView
     private lateinit var iconPreview: ImageView
     private lateinit var cbShowToasts: CheckBox
+    private lateinit var cbEnableWifi: CheckBox
     private lateinit var btnBackgroundColor: Button
     private lateinit var btnSave: Button
     private lateinit var btnManageApps: Button
@@ -64,6 +65,7 @@ class SettingsActivity : AppCompatActivity() {
         iconSizeText = findViewById(R.id.iconSizeText)
         iconPreview = findViewById(R.id.iconPreview)
         cbShowToasts = findViewById(R.id.cbShowToasts)
+        cbEnableWifi = findViewById(R.id.cbEnableWifi)
         btnBackgroundColor = findViewById(R.id.btnBackgroundColor)
         btnSave = findViewById(R.id.btnSave)
         btnManageApps = findViewById(R.id.btnManageApps)
@@ -100,6 +102,7 @@ class SettingsActivity : AppCompatActivity() {
         etPin.setText(kioskPrefs.pin)
         etTimeout.setText(kioskPrefs.lockTimeoutMinutes.toString())
         cbShowToasts.isChecked = kioskPrefs.showToasts
+        cbEnableWifi.isChecked = kioskPrefs.enableWifi
         tempBackgroundColor = kioskPrefs.backgroundColor
         updateBackgroundColorButton()
 
@@ -186,6 +189,7 @@ class SettingsActivity : AppCompatActivity() {
         kioskPrefs.lockTimeoutMinutes = timeout
         kioskPrefs.iconSizeDp = iconSize
         kioskPrefs.showToasts = cbShowToasts.isChecked
+        kioskPrefs.enableWifi = cbEnableWifi.isChecked
         kioskPrefs.backgroundColor = tempBackgroundColor
         kioskPrefs.allowedApps = tempSelectedApps
 
@@ -218,6 +222,7 @@ class SettingsActivity : AppCompatActivity() {
             append("Locked: ${kioskPrefs.isLocked}\n")
             append("Icon Size: ${kioskPrefs.iconSizeDp}dp\n")
             append("Show Toasts: ${kioskPrefs.showToasts}\n")
+            append("Enable Wifi: ${kioskPrefs.enableWifi}\n")
             append("Background: #${Integer.toHexString(kioskPrefs.backgroundColor)}\n")
             append("Saved Apps (${savedApps.size}):\n")
             savedApps.sorted().forEach { pkg ->
@@ -229,6 +234,7 @@ class SettingsActivity : AppCompatActivity() {
             append("Timeout: ${etTimeout.text}\n")
             append("Icon Size: ${iconSizes[iconSizeSeekBar.progress]}dp\n")
             append("Show Toasts: ${cbShowToasts.isChecked}\n")
+            append("Enable Wifi: ${cbEnableWifi.isChecked}\n")
             append("Background: #${Integer.toHexString(tempBackgroundColor)}\n")
             append("Selected Apps (${currentApps.size}):\n")
             currentApps.sorted().forEach { pkg ->
